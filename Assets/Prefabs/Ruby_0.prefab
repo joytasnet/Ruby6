@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4505298513557948341}
   - component: {fileID: 8021739220149824447}
   - component: {fileID: 7011726144097461473}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ruby_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,6 +106,7 @@ MonoBehaviour:
   speed: 3
   maxHealth: 5
   timeInvincible: 2
+  prefab: {fileID: 6243875515306104237, guid: 189d8ed13046ce148829b164d6c944ed, type: 3}
 --- !u!50 &4505298513557948341
 Rigidbody2D:
   serializedVersion: 5
@@ -128,7 +129,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 448
   m_Interpolate: 0
   m_SleepingMode: 0
   m_CollisionDetection: 0
