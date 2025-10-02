@@ -1,34 +1,39 @@
 using UnityEngine;
+using DG.Tweening;
+using TMPro;
 
 public class NonPlayerCharacter : MonoBehaviour
 {
-    public float displayTime = 4f;
-    GameObject dialogBox;
-    float timerDisplay;
+    public float charPerSec = 0.05f;//１文字あたりの時間
+    RectTransform canvas;
+    string msg;
+    TextMeshProUGUI msgText;
+    Sequence seq;
     void Start()
     {
-        dialogBox = transform.GetChild(0).gameObject;
-        dialogBox.SetActive(false);
-        timerDisplay = -1f;
-        
+        canvas = transform.GetChild(0).GetComponent<RectTransform>();
+        msgText = canvas.GetComponentInChildren<TextMeshProUGUI>();
+        msg = msgText.text;
+        MsgInit();
+
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (timerDisplay >= 0)
-        {
-            timerDisplay -= Time.deltaTime;
-            if (timerDisplay < 0)
-            {
-                dialogBox.SetActive(false);
-            }
-        }
-        
-    }
     public void DisplayDialog()
     {
-        timerDisplay = displayTime;
-        dialogBox.SetActive(true);
+        if (seq != null && seq.IsActive())
+        {
+            seq.Kill();
+        }
+        seq = DOTween.Sequence();
+        seq.Append(canvas.DOScale(Vector2.one * 0.01f, 0.5f))
+        .Append(msgText.DOText(msg, msg.Length * charPerSec))
+        .AppendInterval(1f)
+        .Append(canvas.DOScale(Vector2.zero, 0.5f))
+        .OnKill(MsgInit);
+    }
+    void MsgInit()
+    {
+        msgText.text = "";
+        canvas.localScale = Vector3.zero;
     }
 }
